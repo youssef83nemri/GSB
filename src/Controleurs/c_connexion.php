@@ -28,21 +28,22 @@ switch ($action) {
     case 'valideConnexion':
         $login = filter_input(INPUT_POST, 'login', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $mdp = filter_input(INPUT_POST, 'mdp', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $visiteur = $pdo->getInfosVisiteur($login, $mdp);
-        if (!is_array($visiteur)) {
+        $visiteur = $pdo->getLesRolesUtilisateur($login, $mdp);
+        $role = $visiteur['role'];
+        
+        if (!is_array($visiteur) ) {
             Utilitaires::ajouterErreur('Login ou mot de passe incorrect');
             include PATH_VIEWS . 'v_erreurs.php';
             include PATH_VIEWS . 'v_connexion.php';
         } else {
-            $utilisateur = $pdo->getLesRolesUtilisateur($login, $mdp);
-            $role = $utilisateur['role'];
-            if ($role != "comptable") {
                 $id = $visiteur['id'];
                 $nom = $visiteur['nom'];
                 $prenom = $visiteur['prenom'];
                 Utilitaires::connecter($id, $nom, $prenom);
+                if($role == "visiteur") {
                 header('Location: index.php');
             }
+            else {header('Location: index.php?uc=accueilComptable');}
         }
         break;
     default:
@@ -50,16 +51,3 @@ switch ($action) {
         break;
 }
 
-/*if ($utilisateur['role'] == "comptable") {
-                $id = $utilisateur['id'];
-                $nom = $utilisateur['nom'];
-                $prenom = $utilisateur['prenom'];
-                Utilitaires::connecter($id, $nom, $prenom);
-                header('Location: index.php');
-            } else {
-                $id = $utilisateur['id'];
-                $nom = $utilisateur['nom'];
-                $prenom = $utilisateur['prenom'];
-                Utilitaires::connecter($id, $nom, $prenom);
-                header('Location: index.php');
-            } */

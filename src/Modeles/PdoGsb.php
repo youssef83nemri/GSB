@@ -129,20 +129,19 @@ class PdoGsb {
      * 
      * @return l'id, le nom, le prénom, et le rôle de l'utilisateur sous la forme d'un tableau associatif
      */
-    public function getLesRolesUtilisateur($login, $mdp): array {
+    public function getLesRolesUtilisateur($login, $mdp): array  | bool {
         $requetePrepare = $this->connexion->prepare(
-                'CREATE VIEW Utilisateur AS '
-                . '(SELECT * , "visiteur" as role FROM visiteur WHERE visiteur.login = :unLogin AND visiteur.mdp = :unMdp'
-                . 'UNION SELECT *, "comptable" as role FROM comptable WHERE comptable.login = :unLogin AND comptable.mdp = :unMdp);'
-                .' SELECT * FROM Utilisateur'
+                '(SELECT visiteur.id as id, visiteur.nom as nom, visiteur.prenom as prenom, "visiteur" as role FROM visiteur WHERE visiteur.login = :unLogin AND visiteur.mdp = :unMdp '
+                . 'UNION SELECT comptable.id as id, comptable.nom as nom, comptable.prenom as prenom, "comptable" as role FROM comptable WHERE comptable.login = :unLogin2 AND comptable.mdp = :unMdp2)'
                 );
-        
         $requetePrepare->bindParam(':unLogin', $login, PDO::PARAM_STR);
         $requetePrepare->bindParam(':unMdp', $mdp, PDO::PARAM_STR);
+        $requetePrepare->bindParam(':unLogin2', $login, PDO::PARAM_STR);
+        $requetePrepare->bindParam(':unMdp2', $mdp, PDO::PARAM_STR);
         $requetePrepare->execute();
         return $requetePrepare->fetch();
     }
-
+    
     /**
      * Retourne sous forme d'un tableau associatif toutes les lignes de frais
      * hors forfait concernées par les deux arguments.
