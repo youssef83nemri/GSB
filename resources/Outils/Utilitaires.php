@@ -28,6 +28,15 @@ abstract class Utilitaires
     {
         return isset($_SESSION['idVisiteur']);
     }
+    
+    
+    /**
+     * 
+     */
+    public static function estConnecteComptable(): bool
+    {
+        return isset($_SESSION['idComptable']);
+    }
 
     /**
      * Enregistre dans une variable session les infos d'un visiteur
@@ -41,6 +50,16 @@ abstract class Utilitaires
     public static function connecter($idVisiteur, $nom, $prenom): void
     {
         $_SESSION['idVisiteur'] = $idVisiteur;
+        $_SESSION['nom'] = $nom;
+        $_SESSION['prenom'] = $prenom;
+    }
+    
+    /**
+     * 
+     */
+    public static function connecterComptable($idComptable, $nom, $prenom): void
+    {
+        $_SESSION['idComptable'] = $idComptable;
         $_SESSION['nom'] = $nom;
         $_SESSION['prenom'] = $prenom;
     }
