@@ -25,11 +25,10 @@ session_start();
 
 $pdo = PdoGsb::getPdoGsb();
 $estConnecte = Utilitaires::estConnecte();
-$estConnecteComptable = Utilitaires::estConnecteComptable();
 
 $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
-if (!$estConnecteComptable && !$estConnecte) {
+if (!$estConnecte) {
     $uc = 'connexion';
 } elseif ($uc == "accueilComptable") {
     require PATH_VIEWS . 'v_enteteComptable.php';
@@ -43,6 +42,7 @@ if (!$estConnecteComptable && !$estConnecte) {
 switch ($uc) {
     case 'connexion':
         include PATH_CTRLS . 'c_connexion.php';
+         require PATH_VIEWS . 'v_entete.php';
         break;
     case 'accueil':
         include PATH_CTRLS . 'c_accueil.php';

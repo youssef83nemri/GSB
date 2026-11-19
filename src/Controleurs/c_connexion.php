@@ -40,7 +40,7 @@ switch ($action) {
                 $nom = $visiteur['nom'];
                 $prenom = $visiteur['prenom'];
                 Utilitaires::connecter($id, $nom, $prenom);
-                if($role == "visiteur") {
+            if($role == "visiteur") {
                 header('Location: index.php');
             }
             else {header('Location: index.php?uc=accueilComptable');}
