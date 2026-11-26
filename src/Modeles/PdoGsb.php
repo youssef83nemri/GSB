@@ -108,6 +108,16 @@ class PdoGsb
         $requetePrepare->execute();
         return $requetePrepare->fetch();
     }
+    
+    public function getVisiteurRecherche($recherche) {
+        $rechercheLike = $recherche.'%' ;
+        $requetePrepare = $this->connexion->prepare(
+                'SELECT nom,prenom FROM visiteur WHERE nom LIKE :recherche'
+        );
+        $requetePrepare->bindParam(':recherche', $rechercheLike, PDO::PARAM_STR);
+        $requetePrepare->execute();
+        return $requetePrepare->fetchAll();
+    }
 
     /**
      * Retourne sous forme d'un tableau associatif toutes les lignes de frais
