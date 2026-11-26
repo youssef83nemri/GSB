@@ -22,8 +22,8 @@
 
 <div id="accueil">
     <h2>
-        Gestion des frais
-        <small class="fs-4 fw-light"> - Comptable : <?= $_SESSION['prenom'] . ' ' . $_SESSION['nom'] ?></small>
+        Gestion des frais<small class="fs-4 fw-light"> - Comptable : 
+            <?= $_SESSION['prenom'] . ' ' . $_SESSION['nom'] ?></small>
     </h2>
 </div>
 
@@ -64,6 +64,3 @@
         </div>
     </div>
 </div>
-
-
-

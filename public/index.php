@@ -42,7 +42,7 @@ if (!$estConnecte) {
 switch ($uc) {
     case 'connexion':
         include PATH_CTRLS . 'c_connexion.php';
-         require PATH_VIEWS . 'v_entete.php';
+        require PATH_VIEWS . 'v_entete.php';
         break;
     case 'accueil':
         include PATH_CTRLS . 'c_accueil.php';
@@ -56,12 +56,10 @@ switch ($uc) {
     case 'deconnexion':
         include PATH_CTRLS . 'c_deconnexion.php';
         break;
-    
-    /* cas comptable*/
     case 'accueilComptable':
         include PATH_CTRLS . 'c_accueilComptable.php';
         break;
-    
+   
     default:
         Utilitaires::ajouterErreur('Page non trouvée, veuillez vérifier votre lien...');
         include PATH_VIEWS . 'v_erreurs.php';
