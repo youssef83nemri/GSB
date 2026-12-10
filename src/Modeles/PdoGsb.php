@@ -109,10 +109,23 @@ class PdoGsb
         return $requetePrepare->fetch();
     }
     
+    public function getInfosVisiteurId($idVisiteur)
+    {
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT visiteur.nom AS nom, '
+            . 'visiteur.prenom AS prenom , "visiteur" AS role '
+            . 'FROM visiteur '
+            . 'WHERE visiteur.id = :unId '
+        );
+        $requetePrepare->bindParam(':unId', $idVisiteur, PDO::PARAM_STR);
+        $requetePrepare->execute();
+        return $requetePrepare->fetch();
+    }
+    
     public function getVisiteurRecherche($recherche) {
         $rechercheLike = $recherche.'%' ;
         $requetePrepare = $this->connexion->prepare(
-                'SELECT nom,prenom FROM visiteur WHERE nom LIKE :recherche'
+                'SELECT id,nom,prenom FROM visiteur WHERE nom LIKE :recherche'
         );
         $requetePrepare->bindParam(':recherche', $rechercheLike, PDO::PARAM_STR);
         $requetePrepare->execute();
@@ -450,7 +463,7 @@ class PdoGsb
      * @return un tableau avec des champs de jointure entre une fiche de frais
      *         et la ligne d'état
      */
-    public function getLesInfosFicheFrais($idVisiteur, $mois): array
+    public function getLesInfosFicheFrais($idVisiteur, $mois): array | bool
     {
         $requetePrepare = $this->connexion->prepare(
             'SELECT fichefrais.idetat as idEtat, '
