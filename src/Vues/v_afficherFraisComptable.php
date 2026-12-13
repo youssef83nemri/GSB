@@ -15,32 +15,36 @@
  * @link      https://getbootstrap.com/docs/3.3/ Documentation Bootstrap v3
  */
 ?>
-<div class="row">    
-    <h2>Valider la fiche du mois : 
+<div class="row">
+    <h2>Valider la fiche de
+        <?php echo $infoVisiteur['prenom'] . ' ' . $infoVisiteur['nom'] ?>
+        du mois :
         <?php
         $numAnnee = substr($moisASelectionner, 0, 4);
         $numMois = substr($moisASelectionner, 4, 2);
-        echo $numMois . '-' . $numAnnee
+        echo $numMois . '-' . $numAnnee;
         ?>
     </h2>
     <h3>Eléments forfaitisés</h3>
     <div class="col-md-4">
-        <form method="post" 
-              action="index.php?uc=validerFrais&action=validerMajFraisForfait" 
-              role="form">
-            <fieldset>       
+        <form method="post" action="index.php?uc=validerFrais&action=validerMajFraisForfait" role="form">
+            <input type="hidden" name="choixVisiteur" value="<?php echo $choixVisiteur ?>">
+            <input type="hidden" name="lstMois" value="<?php echo $moisASelectionner ?>">
+            <fieldset>
                 <?php
                 foreach ($lesFraisForfait as $unFrais) {
                     $idFrais = $unFrais['idfrais'];
-                    $libelle = htmlspecialchars($unFrais['libelle']);
+                    $libelle = $unFrais['libelle'];
                     $quantite = $unFrais['quantite'];
                     ?>
-                    <div class="form-control">
-                        <label for="idFrais"><?php echo $libelle ?></label>
-                        <input type="text" id="idFrais" 
+                    <div class="form-control" style="margin-top: 10px;">
+                        <label for="<?php echo $idFrais ?>"><?php echo $libelle ?></label>
+                        <input type="text"
+                               id="<?php echo $idFrais ?>"
                                name="lesFrais[<?php echo $idFrais ?>]"
-                               size="10" maxlength="5" 
-                               value="<?php echo $quantite ?>" 
+                               size="10"
+                               maxlength="5"
+                               value="<?php echo $quantite ?>"
                                class="form-control">
                     </div>
                     <?php
@@ -60,58 +64,63 @@
             <thead>
                 <tr>
                     <th class="date">Date</th>
-                    <th class="libelle">Libellé</th>  
-                    <th class="montant">Montant</th>  
-                    <th class="action">&nbsp;</th> 
+                    <th class="libelle">Libellé</th>
+                    <th class="montant">Montant</th>
+                    <th class="action">&nbsp;</th>
                 </tr>
-            </thead>  
+            </thead>
             <tbody>
                 <?php
                 foreach ($lesFraisHorsForfait as $unFraisHorsForfait) {
-                    $libelle = htmlspecialchars($unFraisHorsForfait['libelle']);
+                    $libelle =$unFraisHorsForfait['libelle'];
                     $date = $unFraisHorsForfait['date'];
                     $montant = $unFraisHorsForfait['montant'];
                     $id = $unFraisHorsForfait['id'];
-                    ?>           
+                    ?>
                     <tr>
-                        <td> <?php echo $date ?></td>
-                        <td> <?php echo $libelle ?></td>
+                        <td><?php echo $date ?></td>
+                        <td><?php echo $libelle ?></td>
                         <td><?php echo $montant ?></td>
                         <td>
-                            <a href="index.php?uc=validerFrais&action=refuserFrais&idFrais=<?php echo $id ?>" 
-                               onclick="return confirm('Voulez-vous vraiment refuser ce frais?');">
-                                refuser ce frais
-                            </a>
+                            <form id="formHF" action="index.php?uc=validerFrais&action=refuserFrais" method="POST">
+                                <input type="hidden" name="idFrais" value="<?php echo $id ?>">
+                                <input type="hidden" name="choixVisiteur" value="<?php echo $choixVisiteur ?>">
+                                <input type="hidden" name="lstMois" value="<?php echo $moisASelectionner ?>">
+                                <button class="nav-link" type="submit" 
+                                        onclick="return confirm('Voulez-vous vraiment refuser ce frais ?');">
+                                    Refuser ce frais
+                                </button>
+
+                            </form>
                         </td>
                     </tr>
                     <?php
                 }
                 ?>
-            </tbody>  
+            </tbody>
         </table>
     </div>
 </div>
 <div class="row">
-
     <h3>Nouvel élément hors forfait</h3>
     <div class="col-md-4">
-        <form action="index.php?uc=validerFrais&action=validerCreationFrais" 
+        <form action="index.php?uc=validerFrais&action=validerCreationFrais"
               method="post" role="form">
-            <div class="form-control">
+            <input type="hidden" name="choixVisiteur" value="<?php echo $choixVisiteur ?>">
+            <input type="hidden" name="lstMois" value="<?php echo $moisASelectionner ?>">
+            <div class="form-control" style="margin-top: 10px;">
                 <label for="txtDateHF">Date (jj/mm/aaaa): </label>
-                <input type="date" id="txtDateHF" name="dateFrais" 
-                       class="form-control" id="text">
+                <input type="date" id="txtDateHF" name="dateFrais" class="form-control">
             </div>
-            <div class="form-control">
-                <label for="txtLibelleHF">Libellé</label>             
-                <input type="text" id="txtLibelleHF" name="libelle" class="form-control" id="text">
-            </div> 
-            <div class="form-control">
+            <div class="form-control" style="margin-top: 10px;">
+                <label for="txtLibelleHF">Libellé</label>
+                <input type="text" id="txtLibelleHF" name="libelle" class="form-control">
+            </div>
+            <div class="form-control" style="margin-top: 10px;">
                 <label for="txtMontantHF">Montant : </label>
                 <div class="input-group">
                     <span class="input-group-prepend">€</span>
                     <input type="text" id="txtMontantHF" name="montant" class="form-control" value="">
-
                 </div>
             </div>
             <button style="margin-top: 10px;" class="btn btn-success" type="submit">Ajouter</button>
