@@ -25,7 +25,7 @@
         echo $numMois . '-' . $numAnnee;
         ?>
     </h2>
-    <h3>Etat de la fiche : <?php echo $lesInfosFicheFrais['libEtat'] ?> </h3>
+
     <h3>Eléments forfaitisés</h3>
     <div class="col-md-4">
         <form method="post" action="index.php?uc=validerFrais&action=validerMajFraisForfait" role="form">
@@ -128,10 +128,23 @@
         </form>
     </div>
 </div>
-<form action="index.php?uc=validerFrais&action=validerFiche" method="post">
-    <input type="hidden" name="choixVisiteur" value="<?php echo $choixVisiteur ?>">
-    <input type="hidden" name="lstMois" value="<?php echo $moisASelectionner ?>">
 
-    <button style="margin-top: 10px;" class="btn btn-success" type="submit"
-            onclick="return confirm('Voulez-vous vraiment valider cette fiche de frais ?');">valider la fiche</button>
-</form>
+<?php
+if ($lesInfosFicheFrais['idEtat'] == "CL") {
+    ?> 
+    <form action="index.php?uc=validerFrais&action=validerFiche" method="post">
+        <input type="hidden" name="choixVisiteur" value="<?php echo $choixVisiteur ?>">
+        <input type="hidden" name="lstMois" value="<?php echo $moisASelectionner ?>">
+        <button style="margin-top: 10px;" class="btn btn-success" type="submit"
+                onclick="return confirm('Voulez-vous vraiment valider cette fiche de frais ?');">valider la fiche</button>
+    </form>  
+    <?php
+} else {
+    ?> 
+    <p> cette fiche n'est pas en etat d'être validée </p> 
+    <h3>Etat de la fiche : <?php echo $lesInfosFicheFrais['libEtat'] ?> </h3>
+
+    <?php
+}
+?>
+
