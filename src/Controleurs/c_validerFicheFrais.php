@@ -7,6 +7,8 @@ $idVisiteur = $_SESSION['id'];
 $action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 $recherche = filter_input(INPUT_GET, 'recherche', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
+
+
 switch ($action) {
     case 'validerFrais':
         // le visiteur choisi arrive ici en GET (formulaire de choix du visiteur)
@@ -33,6 +35,8 @@ switch ($action) {
         }
         $lesMois = $pdo->getLesMoisDisponibles($choixVisiteur);
         $infoVisiteur = $pdo->getInfosVisiteurId($choixVisiteur);
+        
+        
         $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($choixVisiteur, $moisASelectionner);
         $lesFraisForfait = $pdo->getLesFraisForfait($choixVisiteur, $moisASelectionner);
         $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($choixVisiteur, $moisASelectionner);
@@ -48,7 +52,7 @@ switch ($action) {
         $pdo->refuserLigneHorsForfait($idFraisRefus);
         ?>
         <script>
-            window.location.href = "index.php?uc=validerFrais&action=afficherFraisComptable&choixVisiteur=<?php echo urlencode($choixVisiteur) ?>&lstMois=<?php echo urlencode($moisASelectionner) ?> #formHF";
+            window.location.href = "index.php?uc=validerFrais&action=afficherFraisComptable&choixVisiteur=<?php echo $choixVisiteur ?>&lstMois=<?php echo $moisASelectionner ?>#formHF";
         </script>
         <?php
         break;
@@ -84,15 +88,21 @@ switch ($action) {
         } else {
             $pdo->creeNouveauFraisHorsForfait($choixVisiteur, $moisASelectionner, $libelle, $dateFrais, $montant);
         }
-        
         ?>
         <script>
-            window.location.href = "index.php?uc=validerFrais&action=afficherFraisComptable&choixVisiteur=<?php echo urlencode($choixVisiteur) ?>&lstMois=<?php echo urlencode($moisASelectionner) ?> #formHF";
+            window.location.href = "index.php?uc=validerFrais&action=afficherFraisComptable&choixVisiteur=<?php echo $choixVisiteur ?>&lstMois=<?php echo $moisASelectionner ?>#formHF";
         </script>
         <?php
         break;
-    case 'supprimerFrais':
-        $idFrais = filter_input(INPUT_GET, 'idFrais', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $pdo->supprimerFraisHorsForfait($idFrais);
+    case 'validerFiche' :
+        $choixVisiteur = filter_input(INPUT_POST, 'choixVisiteur', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $moisASelectionner = filter_input(INPUT_POST, 'lstMois', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $pdo->setMontantRembourser($choixVisiteur, $moisASelectionner);
+        $pdo->majEtatFicheFrais($choixVisiteur, $moisASelectionner, 'VA');
+        ?>
+        <script>
+            window.location.href = "index.php?uc=validerFrais&action=afficherFraisComptable&choixVisiteur=<?php echo $choixVisiteur ?>&lstMois=<?php echo $moisASelectionner ?>";
+        </script>
+        <?php
         break;
 }

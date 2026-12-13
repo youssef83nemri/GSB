@@ -63,7 +63,7 @@
                 ?>
             </select>
         </div>
-        <button type="submit">valider</button>
+        <button type="submit">choisir</button>
     </form>
 <?php } elseif (!empty($choixVisiteur)) { ?>
     <p>Ce visiteur n'a aucune fiche de frais.</p>

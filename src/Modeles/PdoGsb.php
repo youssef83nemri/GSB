@@ -504,7 +504,7 @@ class PdoGsb {
         $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
         $requetePrepare->execute();
     }
-    
+
     public function getFicheFraisValide($mois): array {
         $requetePrepare = $this->connexion->prepare(
                 'SELECT visiteur.nom, visiteur.prenom ,fichefrais.mois, fichefrais.idvisiteur, etat.libelle FROM visiteur join fichefrais ON visiteur.id = fichefrais.idvisiteur JOIN etat ON fichefrais.idetat = etat.id WHERE visiteur.id = fichefrais.idvisiteur and fichefrais.mois = :unMois '
@@ -512,5 +512,52 @@ class PdoGsb {
         $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
         $requetePrepare->execute();
         return $requetePrepare->fetchAll();
+    }
+
+    public function setMontantRembourser($idVisiteur, $mois) {
+        $totalFrais = 0;
+        $getLesForfait = $this->connexion->prepare(
+                'SELECT id,montant FROM fraisforfait'
+        );
+        $getLesForfait->execute();
+        $lesForfaits = $getLesForfait->fetchAll();
+
+        $getLesLignesFraisForfait = $this->connexion->prepare(
+                'SELECT idfraisforfait, quantite FROM lignefraisforfait '
+                . 'WHERE idvisiteur = :unIdVisiteur AND mois = :unMois'
+        );
+        $getLesLignesFraisForfait->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $getLesLignesFraisForfait->bindParam(':unMois', $mois, PDO::PARAM_STR);
+        $getLesLignesFraisForfait->execute();
+        $lesLigneF = $getLesLignesFraisForfait->fetchAll();
+
+        $getLesLignesFraisHorsForfait = $this->connexion->prepare(
+                'SELECT montant FROM lignefraishorsforfait '
+                . 'WHERE idvisiteur = :unIdVisiteur AND mois = :unMois '
+                . "AND libelle NOT LIKE '%REFUSÉ%'"
+        );
+        $getLesLignesFraisHorsForfait->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $getLesLignesFraisHorsForfait->bindParam(':unMois', $mois, PDO::PARAM_STR);
+        $getLesLignesFraisHorsForfait->execute();
+        $lesLigneHF = $getLesLignesFraisHorsForfait->fetchAll();
+
+        foreach ($lesLigneF as $unFrais) {
+            foreach ($lesForfaits as $unFraisForfait) {
+                if ($unFrais['idfraisforfait'] == $unFraisForfait['id']) {
+                    $totalFrais += $unFrais['quantite'] * $unFraisForfait['montant'];
+                }
+            }
+        }
+        foreach ($lesLigneHF as $unFraisHF) {
+            $totalFrais += $unFraisHF['montant'];
+        }
+        
+        $requetePrepare = $this->connexion->prepare(
+                'UPDATE fichefrais SET montantvalide = :unTotalFrais where :unIdVisiteur = idvisiteur and :unMois = mois'
+        );
+        $requetePrepare->bindParam(':unTotalFrais', $totalFrais, PDO::PARAM_STR);
+        $requetePrepare->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
+        $requetePrepare->execute();
     }
 }

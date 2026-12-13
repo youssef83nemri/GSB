@@ -15,17 +15,19 @@
 
     <?php
     if (!$lesMoisValide) {
-        ?> <p> aucune fiche pour se mois <?php echo $mois ?> </p>
-        <?php
+        if ($mois) {
+            ?><p> aucune fiche pour le mois : <?php echo substr($mois, 0, 4) . '/' . substr($mois, 4, 2); ?></p><?php
+        }
     } else {
         ?>
-        <table class = "table table-bordered table-responsive">
+        <table style="margin-top: 10px;" class = "table table-bordered table-responsive">
             <thead>
                 <tr>
                     <th>Nom visiteur</th>
                     <th>Prenom visiteur</th>
                     <th>Mois</th>
                     <th>Etat</th>
+                    <th>Mettre en payement</th>
                 </tr>
             </thead>
 
@@ -39,11 +41,20 @@
                     $numMois = substr($mois, 4, 2);
                     $etat = $unMoisValide['libelle'];
                     ?>
+
                     <tr>
                         <td><?php echo $nomVisiteur ?></td>
                         <td><?php echo $prenomVisiteur ?></td>
                         <td><?php echo $numMois . '/' . $numAnnee ?></td>
                         <td><?php echo $etat ?></td>
+                        <td>
+                            <form id="formHF" action="index.php?uc=suiviFrais&moisValide=<?php echo $mois; ?>&action=consulterFiche" method="POST">
+                                <input type="hidden" name="idemploye" value="<?php echo $unMoisValide['idvisiteur']; ?>">
+                                <button method="POST" class="nav-link" type="submit">
+                                    consulter la fiche 
+                                </button> 
+                            </form>
+                        </td>
                     </tr>
                     <?php
                 }
