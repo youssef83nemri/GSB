@@ -30,7 +30,7 @@ $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
 if (!$estConnecte) {
     $uc = 'connexion';
-} elseif ($uc == "accueilComptable" | $uc == "validerFrais") {
+} elseif ($uc == "accueilComptable" | $uc == "validerFrais" | $uc == "suiviFrais") {
     require PATH_VIEWS . 'v_enteteComptable.php';
 } elseif (empty($uc)) {
     require PATH_VIEWS . 'v_entete.php';
@@ -61,6 +61,9 @@ switch ($uc) {
         break;
     case 'validerFrais':
         include PATH_CTRLS . 'c_validerFicheFrais.php';
+        break;
+    case 'suiviFrais':
+        include PATH_CTRLS . 'c_suivreFicheFrais.php';
         break;
     default:
         Utilitaires::ajouterErreur('Page non trouvée, veuillez vérifier votre lien...');
