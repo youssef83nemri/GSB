@@ -24,7 +24,7 @@
         <meta name="description" content="">
         <meta name="author" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="./styles/bootstrap/bootstrap.css" rel="stylesheet">
+        <link href="./styles/bootstrap/bootstrapComptable.css" rel="stylesheet">
         <link href="./styles/style.css" rel="stylesheet">
     </head>
     <body>
@@ -43,7 +43,7 @@
                             </h1>
                         </div>   
                         <li class="nav-link">
-                            <a href="index.php?uc=accueilComptable" class="nav-link <?php if (!$uc == 'accueilComptable') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
+                            <a href="index.php?uc=accueilComptable" class="nav-link <?php if ($uc == 'accueilComptable') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-house-door-fill" viewBox="0 0 16 16">
                                 <path d="M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5"/>
                                 </svg>
@@ -59,7 +59,7 @@
                             </a>
                         </li>
                         <li class="nav-link">
-                            <a href="index.php?uc=suiviFrais" class="nav-link <?php if ($uc == 'etatFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
+                            <a href="index.php?uc=suiviFrais" class="nav-link <?php if ($uc == 'suiviFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-card-checklist" viewBox="0 0 16 16">
                                 <path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z"/>
                                 <path d="M7 5.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 1 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0M7 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 0 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0"/>
