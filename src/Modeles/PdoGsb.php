@@ -482,6 +482,25 @@ class PdoGsb {
         return $laLigne;
     }
 
+    public function getLesInfosFicheFraisValide($idVisiteur,$mois, $idetat) {
+        $requetePrepare = $this->connexion->prepare(
+                'SELECT fichefrais.idetat as idEtat, '
+                . 'fichefrais.datemodif as dateModif,'
+                . 'fichefrais.nbjustificatifs as nbJustificatifs, '
+                . 'fichefrais.montantvalide as montantValide, '
+                . 'etat.libelle as libEtat '
+                . 'FROM fichefrais '
+                . 'INNER JOIN etat ON fichefrais.idetat = etat.id '
+                . 'WHERE fichefrais.idvisiteur = :unIdVisiteur '
+                . 'AND fichefrais.mois = :unMois'
+        );
+        $requetePrepare->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
+        $requetePrepare->execute();
+        $laLigne = $requetePrepare->fetch();
+        return $laLigne;
+    }
+
     /**
      * Modifie l'état et la date de modification d'une fiche de frais.
      * Modifie le champ idEtat et met la date de modif à aujourd'hui.
@@ -507,7 +526,7 @@ class PdoGsb {
 
     public function getFicheFraisValide($mois): array {
         $requetePrepare = $this->connexion->prepare(
-                'SELECT visiteur.nom, visiteur.prenom ,fichefrais.mois, fichefrais.idvisiteur, etat.libelle FROM visiteur join fichefrais ON visiteur.id = fichefrais.idvisiteur JOIN etat ON fichefrais.idetat = etat.id WHERE visiteur.id = fichefrais.idvisiteur and fichefrais.mois = :unMois '
+                'SELECT visiteur.nom, visiteur.prenom ,fichefrais.mois, fichefrais.idvisiteur, etat.libelle, etat.id FROM visiteur join fichefrais ON visiteur.id = fichefrais.idvisiteur JOIN etat ON fichefrais.idetat = etat.id WHERE visiteur.id = fichefrais.idvisiteur and fichefrais.mois = :unMois '
         );
         $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
         $requetePrepare->execute();
@@ -551,7 +570,7 @@ class PdoGsb {
         foreach ($lesLigneHF as $unFraisHF) {
             $totalFrais += $unFraisHF['montant'];
         }
-        
+
         $requetePrepare = $this->connexion->prepare(
                 'UPDATE fichefrais SET montantvalide = :unTotalFrais where :unIdVisiteur = idvisiteur and :unMois = mois'
         );

@@ -7,17 +7,13 @@ $idVisiteur = $_SESSION['id'];
 $action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 $recherche = filter_input(INPUT_GET, 'recherche', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
-
-
 switch ($action) {
     case 'validerFrais':
-        // le visiteur choisi arrive ici en GET (formulaire de choix du visiteur)
         $choixVisiteur = filter_input(INPUT_GET, 'choixVisiteur', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         if ($recherche) {
             $lesVisiteurs = $pdo->getVisiteurRecherche($recherche);
         }
         if ($choixVisiteur) {
-            // mois pour lesquels ce visiteur a une fiche de frais
             $lesMois = $pdo->getLesMoisDisponibles($choixVisiteur);
         }
         include PATH_VIEWS . 'v_validerFicheFrais.php';
@@ -35,8 +31,7 @@ switch ($action) {
         }
         $lesMois = $pdo->getLesMoisDisponibles($choixVisiteur);
         $infoVisiteur = $pdo->getInfosVisiteurId($choixVisiteur);
-        
-        
+
         $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($choixVisiteur, $moisASelectionner);
         $lesFraisForfait = $pdo->getLesFraisForfait($choixVisiteur, $moisASelectionner);
         $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($choixVisiteur, $moisASelectionner);
@@ -79,7 +74,7 @@ switch ($action) {
         $choixVisiteur = filter_input(INPUT_POST, 'choixVisiteur', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $moisASelectionner = filter_input(INPUT_POST, 'lstMois', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $dateFrais = Utilitaires::dateAnglaisVersFrancais(
-                filter_input(INPUT_POST, 'dateFrais', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
+                        filter_input(INPUT_POST, 'dateFrais', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
         $libelle = filter_input(INPUT_POST, 'libelle', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $montant = filter_input(INPUT_POST, 'montant', FILTER_VALIDATE_FLOAT);
         Utilitaires::valideInfosFrais($dateFrais, $libelle, $montant);

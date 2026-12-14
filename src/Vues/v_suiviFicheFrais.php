@@ -40,23 +40,25 @@
                     $numAnnee = substr($mois, 0, 4);
                     $numMois = substr($mois, 4, 2);
                     $etat = $unMoisValide['libelle'];
-                    ?>
+                    
+                        ?>
+                        <tr>
+                            <td><?php echo $nomVisiteur ?></td>
+                            <td><?php echo $prenomVisiteur ?></td>
+                            <td><?php echo $numMois . '/' . $numAnnee ?></td>
+                            <td><?php echo $etat ?></td>
+                            <td>
+                                <form id="formHF" action="index.php?uc=suiviFrais&moisValide=<?php echo $mois; ?>&action=consulterFiche" method="POST">
+                                    <input type="hidden" name="idemploye" value="<?php echo $unMoisValide['idvisiteur']; ?>">
+                                    <button method="POST" class="nav-link" type="submit">
+                                        consulter la fiche 
+                                    </button> 
+                                </form>
+                            </td>
 
-                    <tr>
-                        <td><?php echo $nomVisiteur ?></td>
-                        <td><?php echo $prenomVisiteur ?></td>
-                        <td><?php echo $numMois . '/' . $numAnnee ?></td>
-                        <td><?php echo $etat ?></td>
-                        <td>
-                            <form id="formHF" action="index.php?uc=suiviFrais&moisValide=<?php echo $mois; ?>&action=consulterFiche" method="POST">
-                                <input type="hidden" name="idemploye" value="<?php echo $unMoisValide['idvisiteur']; ?>">
-                                <button method="POST" class="nav-link" type="submit">
-                                    consulter la fiche 
-                                </button> 
-                            </form>
-                        </td>
-                    </tr>
-                    <?php
+                        </tr>
+                        <?php
+                    
                 }
             }
             ?>

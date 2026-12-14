@@ -42,7 +42,6 @@
     </form>
 <?php } ?>
 <?php if (!empty($lesMois)) { ?>
-
     <form action="index.php?uc=validerFrais&action=afficherFraisComptable" method="post" role="form">
         <input type="hidden" name="choixVisiteur" value="<?php echo $choixVisiteur ?>">
         <div class="form-group">

@@ -87,7 +87,7 @@
                                 <input type="hidden" name="idFrais" value="<?php echo $id ?>">
                                 <input type="hidden" name="choixVisiteur" value="<?php echo $choixVisiteur ?>">
                                 <input type="hidden" name="lstMois" value="<?php echo $moisASelectionner ?>">
-                                <button class="nav-link" type="submit" 
+                                <button class="nav-link active" type="submit" 
                                         onclick="return confirm('Voulez-vous vraiment refuser ce frais ?');">
                                     Refuser ce frais
                                 </button>
