@@ -71,3 +71,5 @@ switch ($uc) {
         break;
 }
 require PATH_VIEWS . 'v_pied.php';
+
+//a5bg4ze mdp a.terieur
