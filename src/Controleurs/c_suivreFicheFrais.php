@@ -8,7 +8,6 @@
 $action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 $mois = filter_input(INPUT_GET, 'moisValide', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
-
 switch ($action) {
     case "consulterFiche" :
         $idVisiteur = filter_input(INPUT_POST, 'idemploye', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
@@ -38,6 +37,11 @@ switch ($action) {
     default :
         $recherche = filter_input(INPUT_GET, 'recherche', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $etat = "VA";
-        $lesMoisValide = $pdo->getFicheFraisValide($etat);
+        if ($recherche) {
+            $lesVisiteurs = $pdo->getVisiteurRecherche($recherche);
+            $lesMoisValide = $pdo->getFicheFraisValideRecherche($lesVisiteurs['id']);
+        } else {
+            $lesMoisValide = $pdo->getFicheFraisValide();
+        }
         include PATH_VIEWS . 'v_suiviFicheFrais.php';
 }

@@ -133,7 +133,7 @@ class PdoGsb {
     public function getVisiteurRecherche($recherche) {
         $rechercheLike = $recherche . '%';
         $requetePrepare = $this->connexion->prepare(
-                'SELECT id,nom,prenom FROM visiteur WHERE nom LIKE :recherche'
+                'SELECT id , nom, prenom FROM visiteur WHERE nom LIKE :recherche'
         );
         $requetePrepare->bindParam(':recherche', $rechercheLike, PDO::PARAM_STR);
         $requetePrepare->execute();
@@ -538,11 +538,19 @@ class PdoGsb {
         $requetePrepare->execute();
     }
 
-    public function getFicheFraisValide($idetat): array {
+    public function getFicheFraisValide(): array {
         $requetePrepare = $this->connexion->prepare(
-                'SELECT visiteur.nom, visiteur.prenom ,fichefrais.mois, fichefrais.idvisiteur, fichefrais.montantvalide, etat.libelle, etat.id FROM visiteur join fichefrais ON visiteur.id = fichefrais.idvisiteur JOIN etat ON fichefrais.idetat = etat.id WHERE visiteur.id = fichefrais.idvisiteur and etat.id = :unIdEtat '
+                'SELECT visiteur.nom, visiteur.prenom ,fichefrais.mois, fichefrais.idvisiteur, fichefrais.montantvalide, etat.libelle, etat.id FROM visiteur join fichefrais ON visiteur.id = fichefrais.idvisiteur JOIN etat ON fichefrais.idetat = etat.id WHERE visiteur.id = fichefrais.idvisiteur and etat.id = "VA" '
         );
-        $requetePrepare->bindParam(':unIdEtat', $idetat, PDO::PARAM_STR);
+        $requetePrepare->execute();
+        return $requetePrepare->fetchAll();
+    }
+    
+    public function getFicheFraisValideRecherche($recherche): array {
+        $requetePrepare = $this->connexion->prepare(
+                'SELECT visiteur.nom, visiteur.prenom ,fichefrais.mois, fichefrais.idvisiteur, fichefrais.montantvalide, etat.libelle, etat.id FROM visiteur join fichefrais ON visiteur.id = fichefrais.idvisiteur JOIN etat ON fichefrais.idetat = etat.id WHERE visiteur.id = :unId and etat.id = "VA" '
+        );
+        $requetePrepare->bindParam(':unId', $recherche, PDO::PARAM_STR);
         $requetePrepare->execute();
         return $requetePrepare->fetchAll();
     }
