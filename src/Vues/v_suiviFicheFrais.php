@@ -10,7 +10,10 @@
 
     <form method="GET"> 
         <input type="hidden" name="uc" value="suiviFrais">
-        <input type="search" name="recherche" placeholder="rechercher un visiteur">
+        <input type="search" name="recherche" placeholder="rechercher un visiteur"value="<?php echo $recherche ?? ''; ?>">
+        <?php if (!empty($recherche)) { ?>
+            <a href="index.php?uc=suiviFrais" class="btn btn-default">Réinitialiser</a>
+        <?php } ?>
     </form>
     <table style="margin-top: 10px;" class = "table table-bordered table-responsive">
         <thead>
@@ -25,43 +28,11 @@
         </thead>
         <tbody>
             <?php
-            if (!empty($lesVisiteurs)) {
-                foreach ($lesMoisValide as $unMoisValide) {
-                    $nomVisiteur = $unMoisValide['nom'];
-                    $prenomVisiteur = $unMoisValide['prenom'];
-                    $mois = $unMoisValide['mois'];
-                    $numAnnee = substr($mois, 0, 4);
-                    $numMois = substr($mois, 4, 2);
-                    $montant = $unMoisValide['montantvalide'];
-                    ?>
-                    <tr>
-                        <td><?php echo $nomVisiteur ?></td>
-                        <td><?php echo $prenomVisiteur ?></td>
-                        <td><?php echo $numMois . '/' . $numAnnee ?></td>
-                        <td><?php echo $montant ?></td>
-                        <td>
-                            <form id="formHF" action="index.php?uc=suiviFrais&moisValide=<?php echo $mois; ?>&action=consulterFiche" method="POST">
-                                <input type="hidden" name="idemploye" value="<?php echo $unMoisValide['idvisiteur']; ?>">
-                                <button method="POST" class="nav-link" type="submit">
-                                    consulter la fiche 
-                                </button> 
-                            </form>
-                        </td>
-                        <td>
-                            <form action="index.php?uc=suiviFrais&action=mettreEnPaiement" method="post" role="form">
-                                <input type="hidden" name="idVisiteur" value="<?php echo $unMoisValide['idvisiteur'] ?>">
-                                <input type="hidden" name="mois" value="<?php echo $mois ?>">
-                                <button class="btn btn-success" type="submit"
-                                        onclick="return confirm('Voulez-vous vraiment mettre cette fiche en paiement ?');">
-                                    Mettre en paiement
-                                </button>
-                            </form>
-                        </td>
-
-                    </tr>
-                    <?php
-                }
-            } else {
+            if (empty($lesMoisValide)) { ?>
+                <tr>
+                    <td colspan="6" class="text-center">Aucune fiche validée trouvée.</td>
+                </tr>
+            <?php } else {
                 foreach ($lesMoisValide as $unMoisValide) {
                     $nomVisiteur = $unMoisValide['nom'];
                     $prenomVisiteur = $unMoisValide['prenom'];

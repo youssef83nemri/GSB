@@ -379,18 +379,35 @@ class PdoGsb {
     public function refuserLigneHorsForfait($idFraisHf) {
         $refus = "REFUSÉ : ";
         $requetePrepareVerif = $this->connexion->prepare(
-                'SELECT libelle FROM lignefraishorsforfait WHERE id = :unIdHf'
+                'SELECT idvisiteur, mois, libelle, date, montant '
+                . 'FROM lignefraishorsforfait '
+                . 'WHERE id = :unIdHf '
         );
         $requetePrepareVerif->bindParam(':unIdHf', $idFraisHf, PDO::PARAM_STR);
         $requetePrepareVerif->execute();
         $resultat = $requetePrepareVerif->fetch();
         if ($resultat && !str_contains($resultat['libelle'], $refus)) {
-            $requetePrepare = $this->connexion->prepare(
-                    'UPDATE lignefraishorsforfait SET libelle = concat(:refus, libelle) where id = :unIdHf '
+            $moisSuivant = Utilitaires::moisSuivant($resultat['mois']);
+            if ($this->estPremierFraisMois($resultat['idvisiteur'], $moisSuivant)) {
+                $this->creeNouvellesLignesFrais($resultat['idvisiteur'], $moisSuivant);
+            }
+            $libelleRefuse = $refus . $resultat['libelle'];
+            $requetePrepareCopie = $this->connexion->prepare(
+                    'INSERT INTO lignefraishorsforfait '
+                    . '(idvisiteur, mois, libelle, date, montant) '
+                    . 'VALUES (:unIdVisiteur, :unMois, :unLibelle, :uneDate, :unMontant) '
             );
-            $requetePrepare->bindParam(':unIdHf', $idFraisHf, PDO::PARAM_STR);
-            $requetePrepare->bindParam(':refus', $refus, PDO::PARAM_STR);
-            $requetePrepare->execute();
+            $requetePrepareCopie->bindParam(':unIdVisiteur', $resultat['idvisiteur'], PDO::PARAM_STR);
+            $requetePrepareCopie->bindParam(':unMois', $moisSuivant, PDO::PARAM_STR);
+            $requetePrepareCopie->bindParam(':unLibelle', $libelleRefuse, PDO::PARAM_STR);
+            $requetePrepareCopie->bindParam(':uneDate', $resultat['date'], PDO::PARAM_STR);
+            $requetePrepareCopie->bindParam(':unMontant', $resultat['montant'], PDO::PARAM_STR);
+            $requetePrepareCopie->execute();
+            $requetePrepareSuppression = $this->connexion->prepare(
+                    'DELETE FROM lignefraishorsforfait WHERE id = :unIdHf'
+            );
+            $requetePrepareSuppression->bindParam(':unIdHf', $idFraisHf, PDO::PARAM_STR);
+            $requetePrepareSuppression->execute();
         }
     }
 
@@ -545,12 +562,22 @@ class PdoGsb {
         $requetePrepare->execute();
         return $requetePrepare->fetchAll();
     }
-    
+
     public function getFicheFraisValideRecherche($recherche): array {
         $requetePrepare = $this->connexion->prepare(
-                'SELECT visiteur.nom, visiteur.prenom ,fichefrais.mois, fichefrais.idvisiteur, fichefrais.montantvalide, etat.libelle, etat.id FROM visiteur join fichefrais ON visiteur.id = fichefrais.idvisiteur JOIN etat ON fichefrais.idetat = etat.id WHERE visiteur.id = :unId and etat.id = "VA" '
+                'SELECT visiteur.nom AS nom, visiteur.prenom AS prenom, '
+                . 'fichefrais.idvisiteur AS idvisiteur, fichefrais.mois AS mois, '
+                . 'fichefrais.montantvalide AS montantvalide '
+                . 'FROM fichefrais '
+                . 'INNER JOIN visiteur ON visiteur.id = fichefrais.idvisiteur '
+                . 'WHERE fichefrais.idetat = "VA" '
+                . 'AND (visiteur.nom LIKE :recherche '
+                . 'OR visiteur.prenom LIKE :recherche '
+                . 'OR CONCAT(visiteur.prenom, " ", visiteur.nom) LIKE :recherche '
+                . 'OR CONCAT(visiteur.nom, " ", visiteur.prenom) LIKE :recherche) '
+                . 'ORDER BY fichefrais.mois DESC, visiteur.nom'
         );
-        $requetePrepare->bindParam(':unId', $recherche, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':recherche', '%' . $recherche . '%', PDO::PARAM_STR);
         $requetePrepare->execute();
         return $requetePrepare->fetchAll();
     }

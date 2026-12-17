@@ -35,11 +35,9 @@ switch ($action) {
 
         break;
     default :
-        $recherche = filter_input(INPUT_GET, 'recherche', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $etat = "VA";
-        if ($recherche) {
-            $lesVisiteurs = $pdo->getVisiteurRecherche($recherche);
-            $lesMoisValide = $pdo->getFicheFraisValideRecherche($lesVisiteurs['id']);
+        $recherche = trim((string) filter_input(INPUT_GET, 'recherche', FILTER_UNSAFE_RAW));
+        if ($recherche !== '') {
+            $lesMoisValide = $pdo->getFicheFraisValideRecherche($recherche);
         } else {
             $lesMoisValide = $pdo->getFicheFraisValide();
         }
