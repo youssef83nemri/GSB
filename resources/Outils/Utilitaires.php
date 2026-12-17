@@ -17,15 +17,16 @@
 
 namespace Outils;
 
-abstract class Utilitaires {
-
+abstract class Utilitaires
+{
     /**
      * Teste si un quelconque visiteur est connecté
      *
      * @return vrai ou faux
      */
-    public static function estConnecte(): bool {
-        return isset($_SESSION['id']);
+    public static function estConnecte(): bool
+    {
+        return isset($_SESSION['idVisiteur']);
     }
 
     /**
@@ -37,8 +38,9 @@ abstract class Utilitaires {
      *
      * @return null
      */
-    public static function connecter($id, $nom, $prenom): void {
-        $_SESSION['id'] = $id;
+    public static function connecter($idVisiteur, $nom, $prenom): void
+    {
+        $_SESSION['idVisiteur'] = $idVisiteur;
         $_SESSION['nom'] = $nom;
         $_SESSION['prenom'] = $prenom;
     }
@@ -48,7 +50,8 @@ abstract class Utilitaires {
      *
      * @return null
      */
-    public static function deconnecter(): void {
+    public static function deconnecter(): void
+    {
         session_destroy();
     }
 
@@ -60,7 +63,8 @@ abstract class Utilitaires {
      *
      * @return Date au format anglais aaaa-mm-jj
      */
-    public static function dateFrancaisVersAnglais($maDate): string {
+    public static function dateFrancaisVersAnglais($maDate): string
+    {
         @list($jour, $mois, $annee) = explode('/', $maDate);
         return date('Y-m-d', mktime(0, 0, 0, $mois, $jour, $annee));
     }
@@ -73,7 +77,8 @@ abstract class Utilitaires {
      *
      * @return Date au format format français jj/mm/aaaa
      */
-    public static function dateAnglaisVersFrancais($maDate): string {
+    public static function dateAnglaisVersFrancais($maDate): string
+    {
         @list($annee, $mois, $jour) = explode('-', $maDate);
         $date = $jour . '/' . $mois . '/' . $annee;
         return $date;
@@ -86,7 +91,8 @@ abstract class Utilitaires {
      *
      * @return String Mois au format aaaamm
      */
-    public static function getMois($date): string {
+    public static function getMois($date): string
+    {
         @list($jour, $mois, $annee) = explode('/', $date);
         unset($jour);
         if (strlen($mois) == 1) {
@@ -104,7 +110,8 @@ abstract class Utilitaires {
      *
      * @return Boolean vrai ou faux
      */
-    public static function estEntierPositif($valeur): bool {
+    public static function estEntierPositif($valeur): bool
+    {
         return preg_match('/[^0-9]/', $valeur) == 0;
     }
 
@@ -115,7 +122,8 @@ abstract class Utilitaires {
      *
      * @return Boolean vrai ou faux
      */
-    public static function estTableauEntiers($tabEntiers): bool {
+    public static function estTableauEntiers($tabEntiers): bool
+    {
         $boolReturn = true;
         foreach ($tabEntiers as $unEntier) {
             if (!self::estEntierPositif($unEntier)) {
@@ -132,7 +140,8 @@ abstract class Utilitaires {
      *
      * @return Boolean vrai ou faux
      */
-    public static function estDateDepassee($dateTestee): bool {
+    public static function estDateDepassee($dateTestee): bool
+    {
         $dateActuelle = date('d/m/Y');
         @list($jour, $mois, $annee) = explode('/', $dateActuelle);
         $annee--;
@@ -148,7 +157,8 @@ abstract class Utilitaires {
      *
      * @return Boolean vrai ou faux
      */
-    public static function estDateValide($date): bool {
+    public static function estDateValide($date): bool
+    {
         $tabDate = explode('/', $date);
         $dateOK = true;
         if (count($tabDate) != 3) {
@@ -172,7 +182,8 @@ abstract class Utilitaires {
      *
      * @return Boolean vrai ou faux
      */
-    public static function lesQteFraisValides($lesFrais): bool {
+    public static function lesQteFraisValides($lesFrais): bool
+    {
         return self::estTableauEntiers($lesFrais);
     }
 
@@ -188,7 +199,8 @@ abstract class Utilitaires {
      *
      * @return null
      */
-    public static function valideInfosFrais($dateFrais, $libelle, $montant): void {
+    public static function valideInfosFrais($dateFrais, $libelle, $montant): void
+    {
         if ($dateFrais == '') {
             self::ajouterErreur('Le champ date ne doit pas être vide');
         } else {
@@ -217,7 +229,8 @@ abstract class Utilitaires {
      *
      * @return null
      */
-    public static function ajouterErreur($msg): void {
+    public static function ajouterErreur($msg): void
+    {
         if (!isset($_REQUEST['erreurs'])) {
             $_REQUEST['erreurs'] = array();
         }
@@ -229,17 +242,12 @@ abstract class Utilitaires {
      *
      * @return Integer le nombre d'erreurs
      */
-    public static function nbErreurs(): int {
+    public static function nbErreurs(): int
+    {
         if (!isset($_REQUEST['erreurs'])) {
             return 0;
         } else {
             return count($_REQUEST['erreurs']);
         }
-    }
-
-    public static function moisSuivant($mois) {
-        $date = \DateTime::createFromFormat('!Ym', $mois);
-        $date->modify('+1 month');
-        return $date->format('Ym');
     }
 }

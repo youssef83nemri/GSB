@@ -29,23 +29,17 @@ switch ($action) {
     case 'valideConnexion':
         $login = filter_input(INPUT_POST, 'login', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $mdp = filter_input(INPUT_POST, 'mdp', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $utilisateur = $pdo->getInfosVisiteur($login, $mdp);
-        if (!password_verify($mdp,$pdo->getMdpVisiteur($login))) {
+        $visiteur = $pdo->getInfosVisiteur($login, $mdp);
+        if (!is_array($visiteur)) {
             Utilitaires::ajouterErreur('Login ou mot de passe incorrect');
             include PATH_VIEWS . 'v_erreurs.php';
             include PATH_VIEWS . 'v_connexion.php';
         } else {
-            $id = $utilisateur['id'];
-            $nom = $utilisateur['nom'];
-            $prenom = $utilisateur['prenom'];
+            $id = $visiteur['id'];
+            $nom = $visiteur['nom'];
+            $prenom = $visiteur['prenom'];
             Utilitaires::connecter($id, $nom, $prenom);
-            if($utilisateur['role'] == "visiteur"){
-                header('Location: index.php?uc=accueil');
-            }else{
-                header('Location: index.php?uc=accueilComptable');
-
-            }
-        
+            header('Location: index.php');
         }
         break;
     default:
