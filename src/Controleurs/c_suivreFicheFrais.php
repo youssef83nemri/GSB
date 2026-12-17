@@ -5,21 +5,22 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
  */
 
-$mois = filter_input(INPUT_GET, 'moisValide', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 $action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+$mois = filter_input(INPUT_GET, 'moisValide', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+
 
 switch ($action) {
     case "consulterFiche" :
         $idVisiteur = filter_input(INPUT_POST, 'idemploye', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($idVisiteur, $mois);
-            $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($idVisiteur, $mois);
-            $lesFraisForfait = $pdo->getLesFraisForfait($idVisiteur, $mois);
-            $numAnnee = substr($mois, 0, 4);
-            $numMois = substr($mois, 4, 2);
-            $libEtat = $lesInfosFicheFrais['libEtat'];
-            $montantValide = $lesInfosFicheFrais['montantValide'];
-            $nbJustificatifs = $lesInfosFicheFrais['nbJustificatifs'];
-            $dateModif = Outils\Utilitaires::dateAnglaisVersFrancais($lesInfosFicheFrais['dateModif']);
+        $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($idVisiteur, $mois);
+        $lesFraisForfait = $pdo->getLesFraisForfait($idVisiteur, $mois);
+        $numAnnee = substr($mois, 0, 4);
+        $numMois = substr($mois, 4, 2);
+        $libEtat = $lesInfosFicheFrais['libEtat'];
+        $montantValide = $lesInfosFicheFrais['montantValide'];
+        $nbJustificatifs = $lesInfosFicheFrais['nbJustificatifs'];
+        $dateModif = Outils\Utilitaires::dateAnglaisVersFrancais($lesInfosFicheFrais['dateModif']);
         include PATH_VIEWS . 'v_etatFrais.php';
         include PATH_VIEWS . 'v_miseEnPayement.php';
         break;
@@ -35,6 +36,8 @@ switch ($action) {
 
         break;
     default :
-        $lesMoisValide = $pdo->getFicheFraisValide($mois);
+        $recherche = filter_input(INPUT_GET, 'recherche', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $etat = "VA";
+        $lesMoisValide = $pdo->getFicheFraisValide($etat);
         include PATH_VIEWS . 'v_suiviFicheFrais.php';
 }

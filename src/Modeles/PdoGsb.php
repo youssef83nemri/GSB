@@ -107,7 +107,11 @@ class PdoGsb {
         $requetePrepare = $this->connexion->prepare(
                 'SELECT mdp '
                 . 'FROM visiteur '
-                . 'WHERE visiteur.login = :unLogin'
+                . 'WHERE visiteur.login = :unLogin '
+                . 'UNION '
+                . 'SELECT mdp '
+                . 'FROM comptable '
+                . 'WHERE comptable.login = :unLogin'
         );
         $requetePrepare->bindParam(':unLogin', $login, PDO::PARAM_STR);
         $requetePrepare->execute();
@@ -373,7 +377,7 @@ class PdoGsb {
     }
 
     public function refuserLigneHorsForfait($idFraisHf) {
-        $refus = " : REFUSÉ";
+        $refus = "REFUSÉ : ";
         $requetePrepareVerif = $this->connexion->prepare(
                 'SELECT libelle FROM lignefraishorsforfait WHERE id = :unIdHf'
         );
@@ -382,7 +386,7 @@ class PdoGsb {
         $resultat = $requetePrepareVerif->fetch();
         if ($resultat && !str_contains($resultat['libelle'], $refus)) {
             $requetePrepare = $this->connexion->prepare(
-                    'UPDATE lignefraishorsforfait SET libelle = concat(libelle, :refus) where id = :unIdHf '
+                    'UPDATE lignefraishorsforfait SET libelle = concat(:refus, libelle) where id = :unIdHf '
             );
             $requetePrepare->bindParam(':unIdHf', $idFraisHf, PDO::PARAM_STR);
             $requetePrepare->bindParam(':refus', $refus, PDO::PARAM_STR);
@@ -534,11 +538,11 @@ class PdoGsb {
         $requetePrepare->execute();
     }
 
-    public function getFicheFraisValide($mois): array {
+    public function getFicheFraisValide($idetat): array {
         $requetePrepare = $this->connexion->prepare(
-                'SELECT visiteur.nom, visiteur.prenom ,fichefrais.mois, fichefrais.idvisiteur, etat.libelle, etat.id FROM visiteur join fichefrais ON visiteur.id = fichefrais.idvisiteur JOIN etat ON fichefrais.idetat = etat.id WHERE visiteur.id = fichefrais.idvisiteur and fichefrais.mois = :unMois '
+                'SELECT visiteur.nom, visiteur.prenom ,fichefrais.mois, fichefrais.idvisiteur, fichefrais.montantvalide, etat.libelle, etat.id FROM visiteur join fichefrais ON visiteur.id = fichefrais.idvisiteur JOIN etat ON fichefrais.idetat = etat.id WHERE visiteur.id = fichefrais.idvisiteur and etat.id = :unIdEtat '
         );
-        $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
+        $requetePrepare->bindParam(':unIdEtat', $idetat, PDO::PARAM_STR);
         $requetePrepare->execute();
         return $requetePrepare->fetchAll();
     }
